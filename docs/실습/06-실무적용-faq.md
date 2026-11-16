@@ -37,7 +37,8 @@
 ├── docs/              # 검증 가이드·스크립트
 │   ├── TESTING.md               # 오케스트레이터 검증 + 정답지
 │   └── validate_agents.py       # 에이전트 정적 검증
-└── hooks/             # 자동화 (실습 ⑤에서 생성)
+└── hooks/             # 자동화 (실습 ⑤)
+    └── lint-on-save.json        # 저장 시 ESLint 자동 수정 (완성본)
 ```
 
 > 💡 `docs/실습/`(이 문서들)은 **실습 교재**이고, `.kiro/`는 **실제로 Kiro가 읽는 설정**입니다. 둘을 혼동하지 마세요.
@@ -94,7 +95,7 @@
 | 리뷰 파이프라인 | `.kiro/agents/*.json` | 오케스트레이션 구조 | 리뷰어 프롬프트의 "기술 전제" |
 | 검증 스크립트 | `.kiro/docs/validate_agents.py` | 그대로 | (불필요) |
 | 검증 가이드 | `.kiro/docs/TESTING.md` | 형식 | 정답지(Expected Findings) 전부 |
-| lint 자동 실행 훅 | `.kiro/hooks/lint-on-save.json` ([실습 ⑤](./05-hooks.md)에서 생성) | 구조 | `matcher`(대상 경로), `command`(lint 명령) |
+| lint 자동 실행 훅 | `.kiro/hooks/lint-on-save.json` ([실습 ⑤](./05-hooks.md)) | 구조 | `matcher`(대상 경로), `command`(lint 명령) |
 | PR 준비 슬래시 명령 (선택) | `.kiro/steering/pr-workflow.md` ([실습 ⑤ 4절](./05-hooks.md)에서 생성) | 단계 구성 | 빌드 명령, 기준 브랜치 |
 
 ---
