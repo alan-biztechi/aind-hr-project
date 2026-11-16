@@ -38,7 +38,7 @@
 │   ├── TESTING.md               # 오케스트레이터 검증 + 정답지
 │   └── validate_agents.py       # 에이전트 정적 검증
 └── hooks/             # 자동화 (실습 ⑤)
-    └── lint-on-save.json        # 저장 시 ESLint 자동 수정 (완성본)
+    └── lint-on-save.json        # 저장 시 ESLint 실행 후 채팅에 보고 (agent 방식, 완성본)
 ```
 
 > 💡 `docs/실습/`(이 문서들)은 **실습 교재**이고, `.kiro/`는 **실제로 Kiro가 읽는 설정**입니다. 둘을 혼동하지 마세요.
@@ -65,8 +65,8 @@
 
 ### 2-3. Hook 자동화 (실습 ⑤)
 
-- `lint-on-save.json`의 `matcher`(대상 경로)와 `command`(lint 명령)만 내 프로젝트 것으로 바꾼다. 예: 백엔드면 `src/.*\.java$` + 포맷터 명령.
-- 훅 환경에서 빌드 도구(npm, mvn 등)가 보이는지 먼저 확인한다 ([실습 ⑤ 2절](./05-hooks.md)).
+- `lint-on-save.json`의 `matcher`(대상 경로)와 지시문(`prompt`) 속 lint 명령만 내 프로젝트 것으로 바꾼다. 예: 백엔드면 `src/.*\.java$` + 포맷터 명령.
+- 저장이 잦아 사용량이 신경 쓰이면 `command` 액션으로 바꾼다([실습 ⑤ 1절](./05-hooks.md)의 비교 표). 이때는 훅 전용 셸에서 빌드 도구(npm, mvn 등)가 보이는지 먼저 확인한다.
 - (선택) `pr-workflow.md`를 만들었다면 빌드 명령과 기준 브랜치(`main`)를 내 프로젝트에 맞게 바꾼다.
 - 프로젝트 규칙 중 린터로 표현할 수 있는 것은 린터 설정으로 옮긴다. 그러면 lint-on-save 훅이 그 규칙까지 자동으로 잡는다.
 
@@ -95,7 +95,7 @@
 | 리뷰 파이프라인 | `.kiro/agents/*.json` | 오케스트레이션 구조 | 리뷰어 프롬프트의 "기술 전제" |
 | 검증 스크립트 | `.kiro/docs/validate_agents.py` | 그대로 | (불필요) |
 | 검증 가이드 | `.kiro/docs/TESTING.md` | 형식 | 정답지(Expected Findings) 전부 |
-| lint 자동 실행 훅 | `.kiro/hooks/lint-on-save.json` ([실습 ⑤](./05-hooks.md)) | 구조 | `matcher`(대상 경로), `command`(lint 명령) |
+| lint 자동 실행 훅 | `.kiro/hooks/lint-on-save.json` ([실습 ⑤](./05-hooks.md)) | 구조 | `matcher`(대상 경로), 지시문 속 lint 명령 |
 | PR 준비 슬래시 명령 (선택) | `.kiro/steering/pr-workflow.md` ([실습 ⑤ 4절](./05-hooks.md)에서 생성) | 단계 구성 | 빌드 명령, 기준 브랜치 |
 
 ---
@@ -269,7 +269,7 @@ Kiro는 **Auto를 1.0x 기준**으로 모델별 상대 비용(배율)을 표시�
 |------|--------|------|
 | 작은 수정 | **일반 대화**로 진행 (Spec 쓰지 않기) | Spec(요구사항 → 설계 → 태스크)은 단계마다 AI를 호출 |
 | 단순한 질문·수정 | 서브에이전트·리뷰 오케스트레이터 **쓰지 않기** | 에이전트마다 자기 컨텍스트를 따로 읽음 ([실습 ③](./03-sa-orchestrator.md)) |
-| 린트·포맷 등 반복 검증 | **`command` 타입 Hook** | 모델을 호출하지 않음 ([실습 ⑤](./05-hooks.md)) |
+| 린트·포맷 등 반복 검증 | **`command` 타입 Hook** | 모델을 호출하지 않음. 실습 ⑤는 결과를 채팅에서 보려고 `agent`를 쓰므로, 실무에서는 [⑤ 1절](./05-hooks.md)의 `command` 버전으로 바꾸기 |
 | 자주 발동하는 이벤트 (저장, 매 턴) | `agent` 타입 Hook은 **피하기** | 발동할 때마다 AI가 호출됨 |
 | 결과 확인 | `curl`, `grep`, `./mvnw test` 등 **명령으로 직접** | AI를 쓰지 않음 |
 

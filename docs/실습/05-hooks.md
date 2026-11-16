@@ -2,19 +2,19 @@
 
 > **과정**: 실무 활용
 > **난이도**: ★★☆☆☆
-> **실습 목표**: Kiro가 프론트 파일을 저장할 때마다 **ESLint 자동 수정이 실행되는 훅**을 만들고, 고칠 수 없는 오류는 Kiro가 바로 알아차리게 한다. (선택) PR 준비 절차를 **슬래시 명령 Steering**(`/pr-workflow`)으로 만들어 필요할 때 실행한다.
+> **실습 목표**: Kiro가 프론트 파일을 저장할 때마다 **ESLint 자동 수정을 실행하고 결과를 채팅에 보고하는 훅**을 만든다. (선택) PR 준비 절차를 **슬래시 명령 Steering**(`/pr-workflow`)으로 만들어 필요할 때 실행한다.
 
 ---
 
 ## 0. 이 실습에서 배우는 것
 
 - Hook이 무엇이고 **언제** 실행되는지 (트리거 → matcher → 액션)
-- **Run Command(`command`) 훅**과 종료 코드: 문제가 있을 때만 Kiro에게 알리기
-- "항상 자동으로"는 훅, "원할 때 한 번"은 슬래시 명령으로 나누는 기준
+- **Ask Kiro(`agent`) 훅**: 이벤트가 생기면 Kiro에게 지시문을 보내 결과를 채팅으로 받기
+- `agent`와 `command` 액션의 차이, 그리고 "항상 자동으로"는 훅, "원할 때 한 번"은 슬래시 명령으로 나누는 기준
 
 > 💡 **왜 Hook인가**: "코드를 고치면 lint 돌리기"처럼 반드시 해야 하는 일을 AI가 매번 기억하길 기대하면 결국 빠집니다. Steering은 **가이드라인**(Kiro가 대부분 따름)이고, Hook은 **규칙**(이벤트가 생기면 반드시 실행)입니다.
 
-> 💡 **왜 lint-on-save인가**: Kiro 공식 문서의 대표 예시가 "TS 파일 저장 시 ESLint 실행"이고, 다른 AI 코딩 도구에서도 가장 많이 쓰는 훅이 "파일 수정 후 lint/format"입니다. 결과가 매번 같고 AI 사용량(크레딧)이 들지 않습니다.
+> 💡 **왜 lint-on-save인가**: Kiro 공식 문서의 대표 예시가 "TS 파일 저장 시 ESLint 실행"이고, 다른 AI 코딩 도구에서도 가장 많이 쓰는 훅이 "파일 수정 후 lint/format"입니다.
 
 ---
 
@@ -31,9 +31,8 @@
       "trigger": "PostFileSave",
       "matcher": "frontend/src/.*\\.(ts|tsx)$",
       "action": {
-        "type": "command",
-        "command": "cd frontend && npm run lint:fix 1>&2",
-        "timeout": 60
+        "type": "agent",
+        "prompt": "[Lint on save] 방금 frontend/src 의 파일을 저장했습니다. 프로젝트 루트에서 `cd frontend && npm run lint:fix` 를 실행하세요. 오류가 남으면 '린트 오류:'로 시작해 파일:행과 메시지를 채팅에 그대로 보여 주고, 사용자가 시킨 것이 아니면 고치지 마세요. 오류가 없으면 '린트 통과' 한 줄만 적으세요."
       }
     }
   ]
@@ -44,20 +43,33 @@
 |------|-----|
 | `trigger` | **언제** 실행하나. `PostFileSave`는 **Kiro가** 파일을 저장·수정한 직후 |
 | `matcher` | **어떤 파일**에 반응하나. 파일 이벤트는 경로 정규식. 여기서는 `frontend/src/` 아래 `.ts`, `.tsx`만 |
-| `action.type` | **무엇을** 하나. `command`는 셸 명령 실행, `agent`는 지시문을 Kiro에게 전달 |
-| `action.command` | 실행할 명령. 훅은 **프로젝트 루트에서** 실행됩니다 |
-| `timeout` | 초 단위 제한 시간 (기본 60) |
+| `action.type` | **무엇을** 하나. `agent`(Ask Kiro)는 지시문을 Kiro에게 전달하고, `command`(Run Command)는 셸 명령을 직접 실행 |
+| `action.prompt` | Kiro에게 보낼 지시문. Kiro는 채팅에 입력된 요청처럼 이 지시를 따릅니다 |
 
-`command` 훅은 **종료 코드**로 결과를 알립니다.
+지시문은 세 가지를 정해 둡니다.
 
-| 종료 코드 | 동작 |
-|-----------|------|
-| `0` | 성공. stdout이 Kiro의 대화 맥락에 추가됨 |
-| 그 밖 | 실패. **stderr가 Kiro에게 전달**되고, Kiro는 훅이 오류를 냈다는 것을 알게 됨 |
+| 지시 | 이유 |
+|------|------|
+| `npm run lint:fix` 실행 | 자동으로 고칠 수 있는 것은 ESLint가 고침 |
+| 오류는 "린트 오류:"로 그대로 보여 주기 | 결과가 **채팅에 눈으로 보임** |
+| 시키지 않았으면 고치지 않기 | 훅이 사용자 몰래 코드를 바꾸지 않게 함 |
 
-> 💡 **`1>&2`를 붙인 이유**: ESLint는 오류를 stdout으로 출력합니다. stderr로 돌려 두면 **통과했을 때는 아무것도 전달되지 않고**, 실패했을 때만 오류 위치가 Kiro에게 전달됩니다. 문제가 있을 때만 끼어드는 훅이 됩니다.
+### `agent`와 `command` 비교
 
-> 💡 **왜 `agent`가 아니라 `command`인가**: lint는 정해진 명령을 실행하면 끝나는 일입니다. 공식 Best practices도 "결정적인(deterministic) 작업은 shell command로 — 더 빠르고 크레딧을 쓰지 않는다"고 권합니다. 맥락을 보고 판단해야 하는 일(예: "이 변경에 테스트가 필요한지 봐줘")일 때 `agent`를 씁니다.
+같은 lint를 `command` 액션으로도 만들 수 있습니다.
+
+```json
+"action": { "type": "command", "command": "cd frontend && npm run lint:fix 1>&2", "timeout": 60 }
+```
+
+| 항목 | `agent` (이 실습) | `command` |
+|------|-------------------|-----------|
+| 결과가 보이는 곳 | **채팅에 "린트 통과" / "린트 오류:"** | 실패할 때만 Kiro에게 전달됨 (오류 출력을 stderr로 돌려야 함) |
+| AI 사용량 | 저장할 때마다 1회 호출 | 들지 않음 |
+| 실행 환경 | Kiro가 평소처럼 명령 실행 | 별도의 비대화형 셸. `npm`을 못 찾을 수 있음 |
+| 속도 | Kiro가 지시를 읽고 실행하는 만큼 느림 | 빠름 |
+
+> 💡 **이 실습에서 `agent`를 쓰는 이유**: 훅이 실행되고 결과가 어떻게 나오는지 **채팅에서 바로 보이기** 때문입니다. 공식 Best practices는 정해진 명령(lint·format)은 `command`가 더 빠르고 크레딧을 쓰지 않는다고 권합니다. 실무에서 저장이 잦다면 위 `command` 버전으로 바꾸세요.
 
 주요 트리거는 이렇습니다.
 
@@ -75,26 +87,17 @@
 
 ---
 
-## 2. 준비 — 훅 환경에서 npm이 보이는지 확인
+## 2. 준비 — lint가 실행되는지 확인
 
-훅은 터미널과 다른 **비대화형 셸**에서 실행됩니다. Node를 `~/.zshrc`에만 등록했다면 터미널에서는 `npm`이 되는데 훅에서는 `npm: command not found`가 날 수 있습니다. 프로젝트 루트 터미널에서 확인합니다.
-
-```bash
-env -i HOME="$HOME" PATH=/usr/bin:/bin /bin/zsh -c 'command -v npm'
-```
-
-| 결과 | 할 일 |
-|------|-------|
-| `/…/bin/npm` 경로가 나옴 | 준비 끝 |
-| 아무것도 안 나옴 | 아래처럼 Node 경로를 `~/.zshenv`(모든 zsh가 읽는 파일)에 추가하고 다시 확인 |
+프로젝트 루트 터미널에서 실행합니다.
 
 ```bash
-# 터미널에서 실제 npm 위치 확인 → 그 폴더를 ~/.zshenv 에 추가
-dirname "$(which npm)"
-echo 'export PATH="<위에서 나온 폴더>:$PATH"' >> ~/.zshenv
+cd frontend
+npm install      # 처음 한 번 (실습 ⓪·②에서 했다면 생략)
+npm run lint     # 오류 없이 끝나면 준비 끝
 ```
 
-> 💡 nvm·Homebrew 등 Node 설치 방법에 따라 폴더가 다릅니다. 반드시 `which npm`으로 확인한 폴더를 넣으세요. `frontend/`에서 `npm install`을 한 번도 안 했다면 먼저 실행합니다.
+> 💡 `agent` 훅은 Kiro가 평소처럼 명령을 실행하므로, 터미널에서 `npm`이 되면 훅에서도 됩니다. `command` 버전으로 바꿀 때만 훅 전용 셸의 PATH를 확인해야 합니다(6절 참고).
 
 ---
 
@@ -108,14 +111,19 @@ IDE 탐색기의 **Agent Hooks** 섹션에서 `+` → **Ask Kiro to create a hoo
 훅을 하나 만들어줘.
 - 이름: Lint on save (frontend), 파일: .kiro/hooks/lint-on-save.json
 - 트리거: PostFileSave, matcher: frontend/src/.*\.(ts|tsx)$
-- 액션: command, 명령: cd frontend && npm run lint:fix 1>&2, timeout 60
+- 액션: agent (Ask Kiro)
+- 지시문: 방금 frontend/src 의 파일을 저장했습니다. 프로젝트 루트에서 cd frontend && npm run lint:fix 를 실행하세요.
+  오류가 남으면 '린트 오류:'로 시작해 파일:행과 메시지를 채팅에 그대로 보여 주고, 사용자가 시킨 것이 아니면 고치지 마세요.
+  오류가 없으면 '린트 통과' 한 줄만 적으세요.
 ```
 
-**기대 결과**: `.kiro/hooks/lint-on-save.json`이 생기고 내용이 1절의 JSON과 같습니다. Agent Hooks 섹션에 훅이 보입니다.
+**기대 결과**: `.kiro/hooks/lint-on-save.json`이 생기고 내용이 1절의 JSON과 같습니다(지시문 앞의 `[Lint on save]` 표시는 없어도 됩니다). Agent Hooks 섹션에 훅이 보입니다.
+
+> 💡 저장소에는 완성본 `.kiro/hooks/lint-on-save.json`이 이미 있습니다. 직접 만들어 보려면 먼저 이 파일을 지우고 시작하고, 시간이 없으면 완성본을 열어 1절과 비교만 해도 됩니다.
 
 > ⚠️ 새로 만든 훅은 **다음 세션부터** 적용될 수 있습니다. 채팅 탭에서 **새 세션**을 연 뒤 다음 단계를 진행합니다.
 
-### 3-2. 오류가 있으면 Kiro가 알아차리는지
+### 3-2. 오류가 있을 때 채팅에 보이는지
 
 새 세션에서 입력합니다.
 
@@ -125,26 +133,25 @@ const hookTest = 1; 을 추가해줘. 다른 건 고치지 마.
 ```
 
 **기대 결과**
-1. Kiro가 파일을 저장하자마자 훅이 실행됩니다.
-2. `hookTest`는 쓰이지 않는 변수라 ESLint가 자동으로 고치지 못하고, 훅이 실패하며 이런 오류가 Kiro에게 전달됩니다.
+1. Kiro가 파일을 저장하자마자 훅이 실행되고, Kiro가 `npm run lint:fix`를 실행합니다. 명령 실행 승인을 물으면 허용합니다.
+2. `hookTest`는 쓰이지 않는 변수라 ESLint가 자동으로 고치지 못합니다. 채팅에 이렇게 보고됩니다(문구는 조금 다를 수 있음).
 
    ```text
-   frontend/src/components/common/Spinner.tsx
-     8:9  error  'hookTest' is assigned a value but never used  @typescript-eslint/no-unused-vars
-   ✖ 1 problem (1 error, 0 warnings)
+   린트 오류:
+   frontend/src/components/common/Spinner.tsx:8:9  'hookTest' is assigned a value but never used  (@typescript-eslint/no-unused-vars)
    ```
 
-3. Kiro가 이 오류를 언급합니다. "다른 건 고치지 마"라고 했으므로 오류를 보고만 하거나, 변수를 지울지 묻습니다.
+3. 지시문에 "시키지 않았으면 고치지 마세요"가 있으므로 Kiro는 보고만 하고 파일을 고치지 않습니다.
 
-> 💡 사람이 `npm run lint`를 따로 돌리지 않아도, **Kiro가 저장한 순간** 문제를 알았습니다. 실제 작업에서는 Kiro가 이 오류를 보고 스스로 고치는 흐름이 됩니다.
+> 💡 사람이 `npm run lint`를 따로 돌리지 않아도, **Kiro가 저장한 순간** 문제가 채팅에 드러났습니다. 실제 작업에서는 이 보고를 보고 "고쳐줘"라고 이어서 요청하면 됩니다.
 
-### 3-3. 문제가 없으면 조용한지 (생략 가능)
+### 3-3. 문제가 없으면 한 줄로 끝나는지 (생략 가능)
 
 ```text
 방금 추가한 const hookTest = 1; 줄을 지워서 원래대로 돌려줘.
 ```
 
-**기대 결과**: 훅은 실행되지만 lint를 통과하므로 **아무것도 전달되지 않고**, Kiro는 평소처럼 작업만 마칩니다.
+**기대 결과**: 훅이 다시 실행되고, lint를 통과하므로 채팅에 **"린트 통과" 한 줄**만 나옵니다.
 
 **되돌리기 확인**
 
@@ -223,10 +230,10 @@ PR 준비를 위한 전체 워크플로를 시작합니다:
 
 ## 5. 완료 체크리스트
 
-- [ ] 훅 파일에서 `trigger`, `matcher`, `action`, `timeout`의 뜻을 설명할 수 있다
-- [ ] 훅 환경에서 `npm`이 보이는 것을 확인했다
-- [ ] Kiro가 쓰이지 않는 변수를 넣었을 때, 훅이 ESLint 오류를 Kiro에게 전달했다
-- [ ] 오류가 없을 때는 훅이 아무것도 전달하지 않았다
+- [ ] 훅 파일에서 `trigger`, `matcher`, `action.type`, `action.prompt`의 뜻을 설명할 수 있다
+- [ ] `agent`와 `command` 액션의 차이(결과가 보이는 곳, AI 사용량)를 설명할 수 있다
+- [ ] Kiro가 쓰이지 않는 변수를 넣었을 때, 채팅에 "린트 오류:"와 파일:행이 나왔다
+- [ ] 오류가 없을 때는 "린트 통과" 한 줄만 나왔다
 - [ ] 실습 중 바꾼 코드를 되돌렸다
 - [ ] (선택) `/pr-workflow` Steering을 만들고, 단계별 로그와 PR 본문을 받았다
 
@@ -236,13 +243,15 @@ PR 준비를 위한 전체 워크플로를 시작합니다:
 
 | 증상 | 원인 | 해결 |
 |------|------|------|
-| 파일을 고쳤는데 훅이 아무 반응 없음 | 훅을 만든 세션에서 바로 시험함 / lint 통과(정상) | 새 세션에서 다시 시험. 일부러 쓰이지 않는 변수를 넣어 확인 |
+| 파일을 고쳤는데 "린트 통과/오류" 보고가 없음 | 훅을 만든 세션에서 바로 시험함 | 새 세션에서 다시 시험 |
 | 내가 편집기에서 고쳤는데 훅이 안 돎 | 파일 훅은 **Kiro가** 저장할 때만 실행 | Kiro에게 수정을 요청 |
-| `npm: command not found` | 훅 환경 PATH에 Node 경로가 없음 | 2절 확인 명령 → `~/.zshenv`에 `which npm` 폴더 추가 |
+| 린트 오류를 Kiro가 마음대로 고침 | 지시문에서 "시키지 않았으면 고치지 마세요"가 빠짐 | 1절 JSON의 `prompt`와 비교 |
+| 매번 명령 실행 승인을 물음 | Supervised 모드이거나 명령이 신뢰 목록에 없음 | 실습 중에는 허용. 자주 쓰면 `npm run lint:fix`를 신뢰 명령에 추가 |
 | `eslint: command not found` / 모듈 없음 | `frontend/`에서 `npm install`을 안 함 | `cd frontend && npm install` |
+| (`command` 버전) `npm: command not found` | 훅 전용 비대화형 셸의 PATH에 Node 경로가 없음 | `dirname "$(which npm)"`으로 폴더를 확인해 `~/.zshenv`의 PATH에 추가 |
 | 다른 폴더 파일에도 훅이 돎 / 아예 안 돎 | `matcher` 정규식이 다름 | 1절 JSON의 `matcher`와 같은지 확인 (JSON 파일에서는 `.` 앞의 역슬래시를 두 번 씀) |
 | 훅을 고친 뒤 Agent Hooks에서 사라짐 | JSON 문법이 깨짐 | 1절 JSON과 비교해 쉼표·따옴표 확인 |
-| 훅이 오래 걸려 끊김 | `timeout`(60초) 초과 | `timeout` 값을 늘리거나, 검사 범위를 줄임 |
+| 저장할 때마다 사용량이 늘어남 | `agent` 훅은 실행마다 AI를 호출 | 실습이 끝나면 Agent Hooks에서 훅을 끄거나, 1절의 `command` 버전으로 바꿈 |
 | (선택) `/pr-workflow`가 목록에 없음 | 파일 위치·이름이나 front-matter(`inclusion: manual`)가 다름 | `.kiro/steering/pr-workflow.md`와 첫 3줄 확인 |
 
 ---
@@ -250,8 +259,8 @@ PR 준비를 위한 전체 워크플로를 시작합니다:
 ## 7. 돌아보기
 
 - **Hook = 항상 자동으로**, **슬래시 명령(manual Steering) = 원할 때 한 번**. 같은 lint라도 "Kiro가 고칠 때마다"는 훅, "PR 올리기 전 전체 점검"은 `/pr-workflow`입니다.
-- 정해진 명령은 `command` 액션으로 — 빠르고, 결과가 매번 같고, 크레딧이 들지 않습니다. 판단이 필요할 때만 `agent` 액션을 씁니다.
-- 다른 프로젝트에서는 `matcher`(대상 경로)와 `command`(lint 명령)만 바꾸면 그대로 쓸 수 있습니다.
+- `agent` 액션은 결과를 채팅에서 바로 볼 수 있지만 실행마다 AI를 씁니다. 저장처럼 자주 일어나는 이벤트에서 비용이 신경 쓰이면 `command` 액션으로 바꿉니다. 빠르고 크레딧이 들지 않습니다.
+- 다른 프로젝트에서는 `matcher`(대상 경로)와 지시문의 lint 명령만 바꾸면 그대로 쓸 수 있습니다.
 - 다음(⑥)에서는 이 모든 것을 **내 프로젝트에 이식**하는 방법과, 많이 쓰는 다른 훅 사례를 정리합니다.
 
 ---
