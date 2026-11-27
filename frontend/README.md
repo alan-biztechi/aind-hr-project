@@ -61,12 +61,16 @@ Vite dev 서버가 `/v1/*` 요청을 `http://localhost:8080`으로 프록시하�
 
 ## 스크립트
 
-| 명령                | 설명                                       |
-| ------------------- | ------------------------------------------ |
-| `npm run dev`       | 개발 서버 (HMR)                            |
-| `npm run build`     | 타입 체크(`tsc --noEmit`) 후 프로덕션 빌드 |
-| `npm run typecheck` | 타입 체크만 수행                           |
-| `npm run preview`   | 빌드 결과 미리보기                         |
+| 명령                   | 설명                                       |
+| ---------------------- | ------------------------------------------ |
+| `npm run dev`          | 개발 서버 (HMR)                            |
+| `npm run build`        | 타입 체크(`tsc --noEmit`) 후 프로덕션 빌드 |
+| `npm run typecheck`    | 타입 체크만 수행                           |
+| `npm run preview`      | 빌드 결과 미리보기                         |
+| `npm run format`       | Prettier로 코드 포맷 적용                  |
+| `npm run format:check` | 포맷 검사만 수행                           |
+| `npm run lint`         | ESLint 검사                                |
+| `npm run lint:fix`     | ESLint 자동 수정                           |
 
 ## 폴더 구조
 

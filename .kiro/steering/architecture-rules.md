@@ -59,7 +59,7 @@ Report structure:
 2. Findings ordered by severity, highest first
 3. Open questions / assumptions
 
-Save the report under `.kiro/docs/` (e.g. `.kiro/docs/architecture-review-<date>.md`)
+Save the report under `.kiro/reports/` (e.g. `.kiro/reports/architecture-review-<date>.md`)
 unless the user specifies another destination.
 
 ## Review Scope and Boundaries

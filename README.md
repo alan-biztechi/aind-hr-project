@@ -1,9 +1,11 @@
 # AIND HR Project
 
-인사/근태 관리 실습 프로젝트입니다. Copilot 및 Cursor 핸즈온 실습에서 사용합니다.
+인사/근태 관리 실습 프로젝트입니다. Copilot, Cursor, Kiro 핸즈온 실습에서 사용합니다.
 
 > **W3A-8 Cursor CLI 데모를 찾으시면** → [`agentic-demo/README.md`](agentic-demo/README.md)
 > (백엔드는 이 README 의 절차로 먼저 띄워야 합니다.)
+
+> **Kiro 실습을 하시면** → [`docs/실습/README.md`](docs/실습/README.md) (설정 파일은 `.kiro/`)
 
 ## 기술 스택
 
@@ -12,6 +14,7 @@
 - MySQL 8.x
 - Swagger (springdoc-openapi)
 - Lombok
+- (선택) 관리자 웹 프론트엔드: React 19 + TypeScript + Vite (`frontend/`)
 
 ## 사전 준비
 
@@ -21,7 +24,7 @@
 mysql -u root -p
 ```
 
-MySQL 프롬프트에서 아래 명령을 순서대로 실행합니다.
+프로젝트 루트(`aind-hr-project/`)에서 `mysql`을 실행한 뒤, MySQL 프롬프트에서 아래 명령을 순서대로 실행합니다. (경로가 루트 기준 상대 경로입니다.)
 
 ```sql
 source src/main/resources/schema.sql
@@ -57,6 +60,24 @@ macOS / Linux:
 ### 4. API 문서 확인
 
 http://localhost:8080/swagger-ui.html
+
+### 5. 테스트 실행
+
+```bash
+./mvnw test
+```
+
+### 6. (선택) 프론트엔드 실행
+
+백엔드를 띄운 상태에서 `frontend/`에서 실행합니다. 자세한 내용은 [`frontend/README.md`](frontend/README.md)를 참고하세요. (Node `^20.19.0` 또는 `>=22.12.0` 필요)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+개발 서버: http://localhost:5173
 
 ## DB 구조
 
@@ -120,6 +141,6 @@ department 1──N employee 1──N attendance
 ## 초기 데이터
 
 - 부서 5개 (개발팀, 인사팀, 기획팀, 디자인팀, 영업팀)
-- 직원 15명 (각 부서에 2~4명 배치)
-- 출퇴근 기록 약 50건 (최근 1주일)
+- 직원 15명 (개발팀 5명, 인사팀·기획팀 각 3명, 디자인팀·영업팀 각 2명)
+- 출퇴근 기록 50건 (2026-03-16 ~ 2026-03-20, 고정 날짜)
 - 휴가 신청 10건 (APPROVED/PENDING/REJECTED 혼합)
