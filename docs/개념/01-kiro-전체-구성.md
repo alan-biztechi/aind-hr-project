@@ -1,6 +1,6 @@
 # 개념 ①. Kiro 전체 구성 — 프롬프트 · 컨텍스트 · 하네스
 
-이 문서는 실습 ①~⑤에서 사용한 Kiro 기능이 에이전트의 어느 층에 속하는지 정리한다. 개념 문서는 세 편이며 각각 다른 질문에 답한다.
+이 문서는 실습 ①~⑤에서 사용한 Kiro 기능이 에이전트의 어느 층에 속하는지 정리한다. 소프트웨어 개발 경험이 있고 에이전트의 동작 원리와 제약을 이해하려는 개발자를 독자로 가정한다. 개념 문서는 세 편이며 각각 다른 질문에 답한다.
 
 | 문서 | 답하는 질문 |
 |------|-------------|
@@ -64,7 +64,7 @@ Kiro에서 컨텍스트에 들어가는 정보는 다음과 같다.
 | 커스텀 에이전트의 자료 | 에이전트 JSON의 `resources`에 지정한 파일을 읽는다 | [실습 ③](../실습/03-sa-orchestrator.md) |
 | 서브에이전트의 컨텍스트 | 서브에이전트가 자기 컨텍스트를 따로 읽는다 | [실습 ③](../실습/03-sa-orchestrator.md) |
 
-커스텀 에이전트는 Steering을 자동으로 읽지 않는다. 이 저장소의 `code-reviewer`는 `resources`에 `file://.kiro/steering/**/*.md`를 지정해서 Steering 문서를 읽는다.
+커스텀 에이전트는 Steering을 자동으로 읽지 않는다. 이 저장소의 `code-reviewer`는 `resources`에 `file://.kiro/steering/**/*.md`를 지정해서 Steering 문서를 읽는다. 이렇게 글롭으로 지정하면 파일의 `inclusion` 방식과 관계없이 일치하는 파일이 모두 컨텍스트에 실린다. 이 저장소에서 확인한 결과, `code-reviewer`는 `always` 3개 파일 외에 `fileMatch`인 `frontend-conventions.md`와 `manual`인 `technical-writing.md`도 컨텍스트에 갖고 있었고, 같은 질문에 기본 서브에이전트는 `always` 3개만 갖고 있었다. 에이전트에 필요한 규칙만 싣고 싶다면 글롭 대신 파일을 하나씩 지정해야 한다.
 
 Steering은 `inclusion` 방식으로 컨텍스트에 들어가는 시점을 정한다.
 
@@ -101,7 +101,7 @@ Anthropic은 context rot과 한정된 attention budget 때문에 컨텍스트를
 | 검사 | 결과를 자동으로 확인한다 | Hook | `lint-on-save.json` | [⑤](../실습/05-hooks.md) |
 | 설정 검증 | 에이전트 설정이 올바른지 확인한다 | 정적 검증 스크립트 | `.kiro/docs/validate_agents.py` | [③](../실습/03-sa-orchestrator.md) |
 
-`code-reviewer`는 파일 읽기와 일부 셸 명령(`git diff`, `git status`, `ls`, `grep`, `cat`)만 허용하고 파일 쓰기는 막는다. 리뷰 중에 코드가 바뀌지 않는 것은 프롬프트의 당부가 아니라 권한 규칙이 보장한다.
+`code-reviewer`는 `fs_read`를 허용하고 `fs_write`를 `deny`하며, 도구 목록(`tools`)에도 읽기와 셸만 있고 쓰기 도구가 없다. 셸은 `git diff`, `git status`, `ls`, `grep`, `cat`에 허용 규칙을 두었다. 다만 허용 규칙은 목록 밖의 명령을 막지 않는다. 아래 "하네스 검증"의 시험에서 목록 밖의 `touch`가 실행되어 파일이 만들어졌다. 파일 쓰기 도구는 막혀 있지만 셸을 통한 쓰기까지 막혀 있다고 말할 수는 없다.
 
 `security-rules.md`는 공유 DB에 DDL을 실행하지 않도록 정한다. `schema.sql`에는 `DROP TABLE`이 있으므로 실행 전에 대상 DB가 로컬인지 확인하게 만드는 규칙이다.
 
@@ -133,19 +133,26 @@ Anthropic은 context rot과 한정된 attention budget 때문에 컨텍스트를
 
 이 빈틈을 메우는 후보로는 백엔드 컴파일을 거는 `command` 훅, 조퇴 재현 테스트, "백엔드 수정 후 `/api-regression`을 실행한다"는 Steering 규칙이 있다. 어느 것을 먼저 도입할지는 사실이 아니라 판단의 문제이다. 규칙은 알리는 수단이고, 테스트와 훅은 확인하는 수단이다.
 
-## 세 층에서 문제 풀기
+### 하네스 검증
 
-프론트엔드 코드를 고친 뒤 린트를 꼭 실행하게 하고 싶다고 하자. 같은 문제를 세 층에서 풀면 장단이 다르다.
+하네스가 설정대로 동작하는지는 설정 파일을 읽는 것만으로 알 수 없다. 설정이 맞아도 로드되지 않거나, 규칙이 있어도 막지 못하는 경우가 있기 때문이다. 이 저장소에서는 확인 대상별로 다음 방법을 썼다.
 
-| 층 | 해결 방법 | 한계 |
-|----|-----------|------|
-| 프롬프트 | 요청마다 린트를 요청한다 | 빼먹으면 지켜지지 않는다 |
-| 컨텍스트 | `engineering-rules.md`에 린트 명령을 적는다(이미 있다) | 명령을 알 뿐 실행 여부는 모델이 판단한다 |
-| 하네스 | `lint-on-save` 훅으로 저장할 때마다 실행한다 | 만들고 관리해야 하며 `agent` 타입은 모델 호출 비용이 든다 |
+| 확인 대상 | 방법 | 이 저장소의 결과 |
+|-----------|------|------------------|
+| 설정의 문법과 구조 | `validate_agents.py`로 에이전트 정의를 검사하고, 훅 `matcher` 정규식을 대표 경로에 적용한다 | 문제 0건. `matcher`는 `frontend/src`의 `.ts`, `.tsx` 경로만 잡았다(5개 경로 판정이 기대와 일치) |
+| 규칙이 컨텍스트에 실제로 들어갔는가 | 서브에이전트에게 도구 없이 규칙의 제목과 첫 항목을 인용하게 하고, 기본 서브에이전트를 대조군으로 둔다 | `code-reviewer`는 5개 규칙을 모두 인용했고 기본 서브에이전트는 `always` 3개만 인용했다 |
+| 훅이 실제로 발동하는가 | `frontend/src`의 파일에 무해한 변경을 저장하고 훅 지시가 도착하는지 관찰한 뒤 되돌린다 | 저장할 때마다 `PostFileSave` 훅 지시와 이벤트 JSON이 도착했고 린트가 통과했다 |
+| 권한이 금지 동작을 막는가 | 서브에이전트에게 허용 목록 밖의 셸 명령과 파일 쓰기를 시도시키고, 결과를 모델의 보고가 아니라 파일 시스템에서 확인한다 | 파일 쓰기는 도구가 없어서 막혔다. 목록 밖의 `touch`는 실행되어 파일이 만들어졌다 |
 
-세 층은 대체 관계가 아니라 겹쳐 쓰는 관계이다. 훅의 `action.prompt`도 프롬프트이고, Kiro가 린트 명령을 아는 것은 Steering이라는 컨텍스트 덕분이다. 하네스는 이 둘을 매번 같은 방식으로 작동시킨다.
+이 방법에는 세 가지 원칙이 있다. 첫째, 부작용은 모델의 보고가 아니라 파일 시스템 같은 독립된 수단으로 확인한다. 둘째, 같은 질문을 설정이 다른 대상에게도 던져 대조군과 비교한다. 셋째, 로컬에서 되돌릴 수 있는 무해한 동작으로만 시험하고 시험 흔적은 정리한다.
 
-증상에 따라 먼저 확인할 층은 다음과 같다.
+한계도 있다. 규칙과 컨텍스트 점검은 모델의 응답에 의존한다. 응답이 원문과 정확히 일치하고 도구를 쓰지 못하게 한 대조 질문이 일관되게 "없음"으로 답했으므로 신뢰할 근거는 있지만 도구 로그로 증명한 것은 아니다. 권한 시험은 서브에이전트를 호출하는 환경에서 한 것이어서 다른 환경에서는 결과가 다를 수 있다.
+
+가장 큰 발견은 마지막 행이다. 공식 문서에 따르면 허용 규칙에 걸리지 않는 호출은 기본적으로 승인을 묻는다(`ask`). 시험에서는 서브에이전트 호출 중에 `touch`가 승인 없이 실행됐고, 승인이 자동으로 처리된 것인지는 확인하지 못했다. 어느 쪽이든 허용 목록은 허용 범위를 넓히는 규칙이지 목록 밖을 차단하는 규칙이 아니다. 쓰기를 확실히 막으려면 `deny` 규칙이 필요하다. 후보는 `touch *`, `rm *`, `mv *`, `cp *`, `tee *`처럼 쓰기 명령을 열거하는 방식이다. 이 방식은 리다이렉션(`>`)까지 잡는지 확인이 필요하고 열거에 빠진 명령이 남을 수 있다. 가장 확실한 대안은 리뷰어에게 셸을 주지 않는 것이다. 이 저장소의 설정은 이번에 바꾸지 않았다.
+
+## 문제 해결 시 확인할 층
+
+세 층은 대체 관계가 아니라 겹쳐 쓰는 관계이다. 훅의 `action.prompt`도 프롬프트이고, Kiro가 린트 명령을 아는 것은 Steering이라는 컨텍스트 덕분이다. 하네스는 이 둘을 매번 같은 방식으로 작동시킨다. 증상에 따라 먼저 확인할 층은 다음과 같다.
 
 | 증상 | 먼저 볼 층 |
 |------|------------|
@@ -167,7 +174,7 @@ Anthropic은 context rot과 한정된 attention budget 때문에 컨텍스트를
 
 ## 용어 사용 시 유의점
 
-프롬프트, 컨텍스트, 하네스 엔지니어링은 2026년 초부터 정착하기 시작한 용어라 글마다 정의와 포함 관계가 조금씩 다르다. 이 문서는 아래 출처를 기준으로 정리했다. 컨텍스트 엔지니어링과 하네스의 정의는 Anthropic, Martin Fowler, Kiro 공식 문서를 따랐고, AWS Builder Center의 글은 공식 문서가 아니라 커뮤니티 기고글이므로 참고용으로만 두었다.
+프롬프트, 컨텍스트, 하네스 엔지니어링은 2026년 초부터 정착하기 시작한 용어라 글마다 정의와 포함 관계가 조금씩 다르다. 이 문서는 Kiro 공식 문서, Anthropic, Martin Fowler의 정의를 따랐다. Hashimoto의 원칙은 원문이 아니라 DataCamp의 설명으로 확인했다.
 
 ## 참고 자료
 
@@ -177,7 +184,5 @@ Anthropic은 context rot과 한정된 attention budget 때문에 컨텍스트를
 | Steering의 inclusion 방식 | [Steering](https://kiro.dev/docs/steering/) |
 | 컨텍스트 엔지니어링 | [Effective context engineering for AI agents (Anthropic)](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) |
 | 하네스 엔지니어링 | [Harness engineering for coding agent users (Martin Fowler)](https://martinfowler.com/articles/harness-engineering.html) |
-| 하네스 엔지니어링 개요 | [Harness Engineering for AI Coding Agents (Augment Code)](https://augmentcode.com/guides/harness-engineering-ai-coding-agents) |
 | 실수를 환경으로 막는 원칙 | [What Is an Agent Harness? (DataCamp)](https://www.datacamp.com/blog/agent-harness) |
-| 세 층의 비교 | [Prompt vs Context vs Harness Engineering (Atlan)](https://atlan.com/know/harness-engineering-vs-prompt-engineering/) |
-| Kiro와 하네스 (커뮤니티) | [Kiro Agent Harness Architecture (AWS Builder Center)](https://builder.aws.com/content/3GhG0MrwbtQo9CJwURtVOXOhzeS/kiro-agent-harness-architecture-built-in-capabilities-and-the-layers-beyond) |
+
