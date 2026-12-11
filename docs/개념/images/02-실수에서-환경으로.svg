@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="t d">
+<title id="t">실수에서 환경 보강으로 이어지는 순환</title><desc id="d">실수 관찰, 어느 층을 고칠지 판단, 환경 보강, 재발 방지 확인의 네 단계가 반복된다.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+<rect width="1200" height="540" fill="#ffffff"/>
+<g font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+<text x="600" y="40" font-size="24" font-weight="700" fill="#1f2937" text-anchor="middle">실수는 환경으로 막는다 — 하네스를 조여 가는 순환</text>
+<rect x="40" y="80" width="250" height="130" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+<text x="165" y="118" font-size="21" font-weight="700" fill="#b91c1c" text-anchor="middle">① 실수 관찰</text>
+<text x="165" y="152" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">같은 실수가</text>
+<text x="165" y="176" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">반복되거나 조용히 지나감</text>
+<line x1="292" y1="145" x2="326" y2="145" stroke="#4b5563" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="330" y="80" width="250" height="130" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+<text x="455" y="118" font-size="21" font-weight="700" fill="#d97706" text-anchor="middle">② 어느 층 문제인가</text>
+<text x="455" y="152" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">프롬프트 · 컨텍스트 ·</text>
+<text x="455" y="176" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">하네스 중 어디인가</text>
+<line x1="582" y1="145" x2="616" y2="145" stroke="#4b5563" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="620" y="80" width="250" height="130" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="745" y="118" font-size="21" font-weight="700" fill="#2563eb" text-anchor="middle">③ 환경 보강</text>
+<text x="745" y="152" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">규칙 · 검사 · 권한 ·</text>
+<text x="745" y="176" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">절차를 추가한다</text>
+<line x1="872" y1="145" x2="906" y2="145" stroke="#4b5563" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="910" y="80" width="250" height="130" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="1035" y="118" font-size="21" font-weight="700" fill="#15803d" text-anchor="middle">④ 재발 방지 확인</text>
+<text x="1035" y="152" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">같은 실수를 다시 만들어</text>
+<text x="1035" y="176" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">잡히는지 본다</text>
+<path d="M1035,212 C1035,262 125,262 125,216" fill="none" stroke="#4b5563" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="580" y="270" font-size="15" font-weight="400" fill="#4b5563" text-anchor="middle">다음 실수가 나오면 처음으로</text>
+<text x="600" y="322" font-size="20" font-weight="700" fill="#1f2937" text-anchor="middle">이 저장소의 예 — 실습 ④ 조퇴 버그</text>
+<rect x="40" y="345" width="250" height="140" rx="12" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+<text x="165" y="385" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle">17:00 퇴근인데 status가 NORMAL</text>
+<text x="165" y="411" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle">에러 없이 값만 조용히 유실</text>
+<rect x="330" y="345" width="250" height="140" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+<text x="455" y="385" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle">백엔드 수정에는 자동 검사가 없고</text>
+<text x="455" y="411" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle">테스트도 이 동작을 보지 않음</text>
+<text x="455" y="437" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle">→ 하네스 문제</text>
+<rect x="620" y="345" width="250" height="140" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+<text x="745" y="385" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle">이미 있음: /api-regression 스킬</text>
+<text x="745" y="411" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle">제안: Agent Stop 훅으로 컴파일,</text>
+<text x="745" y="437" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle">조퇴 재현 테스트, Steering 규칙</text>
+<rect x="910" y="345" width="250" height="140" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+<text x="1035" y="385" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle">버그가 있는 상태에서 실패,</text>
+<text x="1035" y="411" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle">수정 후 통과하는지 확인</text>
+<text x="1035" y="437" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle">(실습 ④ 3~4단계)</text>
+<text x="600" y="522" font-size="16" font-weight="400" fill="#4b5563" text-anchor="middle">“다음엔 조심해”라고 말하는 대신, 같은 실수가 다시 나지 못하게 환경을 바꾼다</text>
+</g></svg>

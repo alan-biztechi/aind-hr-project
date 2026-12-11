@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="815" viewBox="0 0 1200 815" role="img" aria-labelledby="t d">
+<title id="t">Kiro 에이전트 루프와 훅이 끼는 지점</title><desc id="d">프롬프트를 보내면 하네스가 컨텍스트 조립, 모델 계획, 도구 호출 검사, 도구 실행, 결과 반영, 컨텍스트 관리를 수행하고 단계마다 훅이 끼어든다.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+<rect width="1200" height="815" fill="#ffffff"/>
+<g font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+<text x="600" y="38" font-size="24" font-weight="700" fill="#1f2937" text-anchor="middle">Kiro 에이전트 루프 — 프롬프트 한 번에 하네스가 하는 일</text>
+<rect x="60" y="80" width="520" height="84" rx="14" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>
+<text x="84" y="116" font-size="21" font-weight="700" fill="#0d9488" text-anchor="start">1. 컨텍스트 조립</text>
+<text x="84" y="144" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">프롬프트 + 대화 + Steering + 첨부</text>
+<line x1="320" y1="166" x2="320" y2="189" stroke="#4b5563" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="60" y="192" width="520" height="84" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="84" y="228" font-size="21" font-weight="700" fill="#7c3aed" text-anchor="start">2. 모델이 계획</text>
+<text x="84" y="256" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">선택한 모델 또는 Auto가 텍스트·도구 호출을 반환</text>
+<line x1="320" y1="278" x2="320" y2="301" stroke="#4b5563" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="60" y="304" width="520" height="84" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+<text x="84" y="340" font-size="21" font-weight="700" fill="#b91c1c" text-anchor="start">3. 도구 호출 검사</text>
+<text x="84" y="368" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">권한 규칙 deny &gt; ask &gt; allow, .kiroignore</text>
+<line x1="320" y1="390" x2="320" y2="413" stroke="#4b5563" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="60" y="416" width="520" height="84" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="84" y="452" font-size="21" font-weight="700" fill="#2563eb" text-anchor="start">4. 도구 실행</text>
+<text x="84" y="480" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">내장 도구, MCP, Powers, 서브에이전트</text>
+<line x1="320" y1="502" x2="320" y2="525" stroke="#4b5563" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="60" y="528" width="520" height="84" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="84" y="564" font-size="21" font-weight="700" fill="#15803d" text-anchor="start">5. 결과를 모델에 반영</text>
+<text x="84" y="592" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">끝날 때까지 반복, 끝나면 턴 종료</text>
+<line x1="320" y1="614" x2="320" y2="637" stroke="#4b5563" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="60" y="640" width="520" height="84" rx="14" fill="#f3f4f6" stroke="#6b7280" stroke-width="3"/>
+<text x="84" y="676" font-size="21" font-weight="700" fill="#6b7280" text-anchor="start">6. 컨텍스트 관리</text>
+<text x="84" y="704" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">한계에 가까우면 이전 대화를 요약(compaction)</text>
+<path d="M58,570 C18,570 18,234 56,234" fill="none" stroke="#4b5563" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="46" y="400" font-size="13" font-weight="400" fill="#4b5563" text-anchor="middle">반복</text>
+<text x="900" y="80" font-size="19" font-weight="700" fill="#d97706" text-anchor="middle">훅이 끼는 지점</text>
+<rect x="680" y="102" width="440" height="40" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="900" y="128" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">Prompt Submit</text>
+<line x1="582" y1="122" x2="678" y2="122" stroke="#d97706" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="680" y="301" width="440" height="40" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="900" y="327" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">Pre Tool Use</text>
+<rect x="680" y="351" width="440" height="40" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="900" y="377" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">Permission Request</text>
+<line x1="582" y1="346" x2="678" y2="346" stroke="#d97706" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="680" y="413" width="440" height="40" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="900" y="439" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">Post Tool Use</text>
+<rect x="680" y="463" width="440" height="40" rx="20" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="900" y="489" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">File Save · Create · Delete  ← 이 저장소 (lint-on-save)</text>
+<line x1="582" y1="458" x2="678" y2="458" stroke="#d97706" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="680" y="550" width="440" height="40" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="900" y="576" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">Agent Stop</text>
+<line x1="582" y1="570" x2="678" y2="570" stroke="#d97706" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="680" y="662" width="440" height="40" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="900" y="688" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">Pre / Post Compaction</text>
+<line x1="582" y1="682" x2="678" y2="682" stroke="#d97706" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="680" y="740" width="20" height="20" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="708" y="756" font-size="14" font-weight="400" fill="#4b5563" text-anchor="start">공식 훅 트리거</text>
+<rect x="850" y="740" width="20" height="20" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="878" y="756" font-size="14" font-weight="400" fill="#4b5563" text-anchor="start">이 저장소에서 쓰는 훅</text>
+<text x="600" y="796" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">출처: kiro.dev/docs/how-kiro-works, kiro.dev/docs/hooks/types</text>
+</g></svg>

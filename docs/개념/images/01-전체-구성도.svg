@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-labelledby="t d">
+<title id="t">Kiro 전체 구성도</title><desc id="d">하네스 안에 컨텍스트가 있고 컨텍스트 안에 프롬프트가 있다. 하네스에는 에이전트 루프, 제어, 절차와 분업, 확장과 안전망이 속하며 각 기능에 이 과정의 실습 번호를 붙였다.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+<rect width="1200" height="840" fill="#ffffff"/>
+<g font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+<text x="600" y="36" font-size="24" font-weight="700" fill="#1f2937" text-anchor="middle">Kiro 전체 구성도 — 프롬프트 · 컨텍스트 · 하네스가 놓이는 자리</text>
+<rect x="30" y="60" width="1140" height="722" rx="20" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="56" y="92" font-size="22" font-weight="700" fill="#2563eb" text-anchor="start">하네스</text>
+<text x="140" y="92" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">모델을 제외한 에이전트의 전부</text>
+<rect x="56" y="128" width="1088" height="190" rx="16" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>
+<text x="80" y="156" font-size="18" font-weight="700" fill="#0d9488" text-anchor="start">컨텍스트 — 모델이 이번 호출에서 보는 정보</text>
+<rect x="80" y="170" width="250" height="130" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+<text x="205" y="200" font-size="19" font-weight="700" fill="#d97706" text-anchor="middle">프롬프트</text>
+<text x="205" y="226" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">이번 요청의 지시문</text>
+<text x="205" y="248" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">채팅 입력, 에이전트 prompt,</text>
+<text x="205" y="270" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">훅의 action.prompt</text>
+<rect x="352" y="170" width="185" height="58" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<text x="444.5" y="196" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Steering</text>
+<text x="444.5" y="216" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 ①</text>
+<rect x="547" y="170" width="185" height="58" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<text x="639.5" y="196" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">첨부 파일 · #파일</text>
+<text x="639.5" y="216" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 전반</text>
+<rect x="742" y="170" width="185" height="58" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<text x="834.5" y="196" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">대화 이력</text>
+<text x="834.5" y="216" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">매 요청과 함께 전송</text>
+<rect x="937" y="170" width="185" height="58" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<text x="1029.5" y="196" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">도구 실행 결과</text>
+<text x="1029.5" y="216" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">명령 출력, 파일 내용</text>
+<rect x="352" y="240" width="185" height="58" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<text x="444.5" y="266" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">에이전트 resources</text>
+<text x="444.5" y="286" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 ③</text>
+<rect x="547" y="240" width="185" height="58" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<text x="639.5" y="266" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">서브에이전트 컨텍스트</text>
+<text x="639.5" y="286" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 ③, 별도로 읽음</text>
+<rect x="742" y="240" width="185" height="58" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<text x="834.5" y="266" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Compaction</text>
+<text x="834.5" y="286" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 ⑥, 이전 대화 요약</text>
+<rect x="56" y="330" width="1088" height="100" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="80" y="356" font-size="18" font-weight="700" fill="#7c3aed" text-anchor="start">에이전트 루프 — 일이 끝날 때까지 반복</text>
+<rect x="80" y="372" width="230" height="46" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="195" y="401" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">모델이 계획</text>
+<line x1="312" y1="395" x2="346" y2="395" stroke="#4b5563" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="350" y="372" width="230" height="46" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="465" y="401" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">도구 호출 검사</text>
+<line x1="582" y1="395" x2="616" y2="395" stroke="#4b5563" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="620" y="372" width="230" height="46" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="735" y="401" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">도구 실행</text>
+<line x1="852" y1="395" x2="886" y2="395" stroke="#4b5563" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="890" y="372" width="230" height="46" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="1005" y="401" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">결과를 모델에 반영</text>
+<rect x="56" y="442" width="1088" height="104" rx="16" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+<text x="80" y="468" font-size="18" font-weight="700" fill="#b91c1c" text-anchor="start">제어 — 도구 호출을 막거나 확인한다</text>
+<rect x="80" y="482" width="300" height="52" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+<text x="230" y="505" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Permissions</text>
+<text x="230" y="525" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 ③, deny &gt; ask &gt; allow</text>
+<rect x="400" y="482" width="300" height="52" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+<text x="550" y="505" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Hooks</text>
+<text x="550" y="525" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 ⑤, 정해진 시점에 실행</text>
+<rect x="720" y="482" width="300" height="52" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="870" y="505" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">.kiroignore</text>
+<text x="870" y="525" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 밖, 파일 접근 차단</text>
+<rect x="56" y="558" width="1088" height="104" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="80" y="584" font-size="18" font-weight="700" fill="#15803d" text-anchor="start">절차와 분업 — 일하는 방식을 정한다</text>
+<rect x="80" y="598" width="240" height="52" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<text x="200" y="621" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Specs</text>
+<text x="200" y="641" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 ②, 요구사항·설계·태스크</text>
+<rect x="350" y="598" width="240" height="52" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<text x="470" y="621" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Skills</text>
+<text x="470" y="641" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 ④, 반복 절차</text>
+<rect x="620" y="598" width="240" height="52" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<text x="740" y="621" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">커스텀 에이전트</text>
+<text x="740" y="641" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 ③, 역할과 권한</text>
+<rect x="890" y="598" width="240" height="52" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<text x="1010" y="621" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">서브에이전트</text>
+<text x="1010" y="641" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 ③, 일 위임</text>
+<rect x="56" y="674" width="1088" height="96" rx="16" fill="#f3f4f6" stroke="#6b7280" stroke-width="3"/>
+<text x="80" y="700" font-size="18" font-weight="700" fill="#6b7280" text-anchor="start">확장과 안전망 — 능력을 더하고 실수를 되돌린다</text>
+<rect x="80" y="710" width="240" height="52" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+<text x="200" y="733" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">내장 도구</text>
+<text x="200" y="753" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">파일·셸·웹, 실습 전반</text>
+<rect x="350" y="710" width="240" height="52" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="470" y="733" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">MCP</text>
+<text x="470" y="753" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 밖 (⑥은 사용량 관점)</text>
+<rect x="620" y="710" width="240" height="52" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="740" y="733" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Powers</text>
+<text x="740" y="753" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 밖 (⑥은 사용량 관점)</text>
+<rect x="890" y="710" width="240" height="52" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1010" y="733" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Checkpoints</text>
+<text x="1010" y="753" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">실습 밖, 변경 되돌리기</text>
+<text x="600" y="810" font-size="14" font-weight="400" fill="#4b5563" text-anchor="middle">실선은 실습에서 다룬 기능, 점선은 실습 밖 기능이다. 숫자는 이 과정의 실습 번호이다.</text>
+</g></svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+<title id="t">Kiro 기능 지도와 이 과정의 범위</title><desc id="d">Kiro 기능을 역할별로 묶고 실습에서 충분히 다룸, 일부만 다룸, 다루지 않음으로 색을 구분했다.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+<rect width="1200" height="760" fill="#ffffff"/>
+<g font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+<text x="600" y="38" font-size="24" font-weight="700" fill="#1f2937" text-anchor="middle">Kiro 기능 지도 — 이 과정에서 어디까지 다뤘나</text>
+<rect x="40" y="70" width="270" height="56" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="3"/>
+<text x="175" y="106" font-size="18" font-weight="700" fill="#0d9488" text-anchor="middle">알려 주는 것 (컨텍스트)</text>
+<rect x="40" y="142" width="270" height="86" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="175" y="178" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Steering</text>
+<text x="175" y="206" font-size="14" font-weight="400" fill="#15803d" text-anchor="middle">① 실습</text>
+<rect x="40" y="240" width="270" height="86" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="175" y="276" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Skills</text>
+<text x="175" y="304" font-size="14" font-weight="400" fill="#15803d" text-anchor="middle">④ 실습</text>
+<rect x="40" y="338" width="270" height="86" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="175" y="374" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Specs (요구사항·설계·태스크)</text>
+<text x="175" y="402" font-size="14" font-weight="400" fill="#15803d" text-anchor="middle">② 실습</text>
+<rect x="40" y="436" width="270" height="86" rx="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="2.5"/>
+<text x="175" y="472" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Bugfix Specs · Design-First</text>
+<text x="175" y="500" font-size="14" font-weight="400" fill="#4b5563" text-anchor="middle">다루지 않음</text>
+<rect x="40" y="534" width="270" height="86" rx="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="2.5"/>
+<text x="175" y="570" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">.kiroignore</text>
+<text x="175" y="598" font-size="14" font-weight="400" fill="#4b5563" text-anchor="middle">다루지 않음</text>
+<rect x="330" y="70" width="270" height="56" rx="12" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+<text x="465" y="106" font-size="18" font-weight="700" fill="#b91c1c" text-anchor="middle">제어하는 것 (하네스)</text>
+<rect x="330" y="142" width="270" height="86" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="465" y="178" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Hooks</text>
+<text x="465" y="206" font-size="14" font-weight="400" fill="#d97706" text-anchor="middle">⑤ File Save만</text>
+<rect x="330" y="240" width="270" height="86" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="465" y="276" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Permissions</text>
+<text x="465" y="304" font-size="14" font-weight="400" fill="#d97706" text-anchor="middle">③ 에이전트 권한만</text>
+<rect x="330" y="338" width="270" height="86" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="465" y="374" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Custom agents</text>
+<text x="465" y="402" font-size="14" font-weight="400" fill="#15803d" text-anchor="middle">③ 실습</text>
+<rect x="330" y="436" width="270" height="86" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="465" y="472" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Sub-agents</text>
+<text x="465" y="500" font-size="14" font-weight="400" fill="#15803d" text-anchor="middle">③ 실습</text>
+<rect x="330" y="534" width="270" height="86" rx="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="2.5"/>
+<text x="465" y="570" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Permissions YAML · 범위</text>
+<text x="465" y="598" font-size="14" font-weight="400" fill="#4b5563" text-anchor="middle">다루지 않음</text>
+<rect x="620" y="70" width="270" height="56" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<text x="755" y="106" font-size="18" font-weight="700" fill="#2563eb" text-anchor="middle">확장하는 것</text>
+<rect x="620" y="142" width="270" height="86" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="755" y="178" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">MCP</text>
+<text x="755" y="206" font-size="14" font-weight="400" fill="#d97706" text-anchor="middle">⑥ 사용량 관점만</text>
+<rect x="620" y="240" width="270" height="86" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="755" y="276" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Powers</text>
+<text x="755" y="304" font-size="14" font-weight="400" fill="#d97706" text-anchor="middle">⑥ 사용량 관점만</text>
+<rect x="620" y="338" width="270" height="86" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="755" y="374" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">내장 도구 (파일·셸·웹)</text>
+<text x="755" y="402" font-size="14" font-weight="400" fill="#15803d" text-anchor="middle">실습 전반</text>
+<rect x="620" y="436" width="270" height="86" rx="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="2.5"/>
+<text x="755" y="472" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">CLI headless 모드</text>
+<text x="755" y="500" font-size="14" font-weight="400" fill="#4b5563" text-anchor="middle">다루지 않음</text>
+<rect x="620" y="534" width="270" height="86" rx="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="2.5"/>
+<text x="755" y="570" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">ACP 연동</text>
+<text x="755" y="598" font-size="14" font-weight="400" fill="#4b5563" text-anchor="middle">다루지 않음</text>
+<rect x="910" y="70" width="270" height="56" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+<text x="1045" y="106" font-size="18" font-weight="700" fill="#7c3aed" text-anchor="middle">관리·안전망</text>
+<rect x="910" y="142" width="270" height="86" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="1045" y="178" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Compaction (/compact)</text>
+<text x="1045" y="206" font-size="14" font-weight="400" fill="#d97706" text-anchor="middle">⑥ 사용량 관점만</text>
+<rect x="910" y="240" width="270" height="86" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="1045" y="276" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">모델 · Auto</text>
+<text x="1045" y="304" font-size="14" font-weight="400" fill="#d97706" text-anchor="middle">⑥ 사용량 관점만</text>
+<rect x="910" y="338" width="270" height="86" rx="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="2.5"/>
+<text x="1045" y="374" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Checkpoints · Rewind</text>
+<text x="1045" y="402" font-size="14" font-weight="400" fill="#4b5563" text-anchor="middle">다루지 않음</text>
+<rect x="910" y="436" width="270" height="86" rx="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="2.5"/>
+<text x="1045" y="472" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Cloud sessions</text>
+<text x="1045" y="500" font-size="14" font-weight="400" fill="#4b5563" text-anchor="middle">다루지 않음</text>
+<rect x="910" y="534" width="270" height="86" rx="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="2.5"/>
+<text x="1045" y="570" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">설정 범위 (~/.kiro)</text>
+<text x="1045" y="598" font-size="14" font-weight="400" fill="#4b5563" text-anchor="middle">다루지 않음</text>
+<rect x="300" y="668" width="22" height="22" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="332" y="685" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">실습에서 다룸</text>
+<rect x="500" y="668" width="22" height="22" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="532" y="685" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">일부만 다룸</text>
+<rect x="680" y="668" width="22" height="22" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="712" y="685" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">다루지 않음</text>
+<text x="600" y="730" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">기준: 이 저장소 docs/실습/ 문서 검색 결과와 kiro.dev/docs 기능 목록</text>
+</g></svg>
